@@ -1,42 +1,71 @@
 ---
+import '@fontsource-variable/inter';
 import '../styles/global.css';
+import { Moon, Settings, House, Clock, Sparkle, Bookmark, Pencil, ChartNoAxesColumn,
+  Mic, GalleryVerticalEnd, GraduationCap, Search, AudioLines, BookOpen, CaseSensitive,
+  MessagesSquare, ChevronUp, ChevronRight } from '@lucide/astro';
+
+const menu = ['Trang chủ','Phát âm','Từ vựng','Ngữ pháp','Giao tiếp','Giáo trình','Luyện tập'];
+const groups = [
+  ['Trang chủ', [[House,'Tổng quan'],[Clock,'Xem gần đây'],[Sparkle,'Mới cập nhật']]],
+  ['Cá nhân', [[Bookmark,'Đã lưu'],[Pencil,'Ghi chú'],[ChartNoAxesColumn,'Tiến độ']]],
+  ['Lối tắt', [[Mic,'Bảng IPA'],[GalleryVerticalEnd,'Flashcard'],[GraduationCap,'A1.1']]],
+] as const;
+const shortcuts = [[AudioLines,'blue'],[BookOpen,'green'],[CaseSensitive,'purple'],[MessagesSquare,'orange']] as const;
+const panels = [
+  [Clock,'Xem gần đây',[
+    [Mic,'blue','Cách phát âm SCH','2 giờ trước'],
+    [BookOpen,'green','Đại từ nhân xưng','5 giờ trước'],
+    [AudioLines,'purple','Phân biệt L, N, R cuối từ','1 ngày trước']]],
+  [Bookmark,'Đã lưu',['Kirche và Kirsche','Cách đọc schnell','Giới thiệu bản thân'].map(title => [Bookmark,'gold',title,''] as const)],
+  [Sparkle,'Mới cập nhật',[[BookOpen,'blue','Phân biệt âm CH trong ich và Buch','']]],
+] as const;
 ---
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Deutsch Learning · Tự học tiếng Đức</title>
-  </head>
-  <body class="mx-auto flex min-h-svh max-w-6xl flex-col px-6 sm:px-12">
-    <header class="flex items-center gap-3 border-b border-black/15 py-7 font-bold">
-      <span class="flag" aria-hidden="true"></span> Deutsch Learning
-    </header>
-    <main class="grid flex-1 items-center gap-10 py-12 md:grid-cols-2">
-      <div>
-        <p class="mb-6 text-xs font-bold uppercase tracking-[.2em] text-teal-800">Tự học tiếng Đức</p>
-        <h1 lang="de" class="text-[clamp(4rem,9vw,8rem)] leading-none tracking-tight">Hallo<span>!</span></h1>
-        <p class="mt-6 max-w-sm text-lg leading-relaxed">Chào bạn đến với thư viện tiếng Đức. Những bài học đầu tiên đang được chuẩn bị.</p>
-      </div>
-      <svg viewBox="0 0 440 340" class="mx-auto w-full max-w-md" role="img" aria-label="Minh họa cổng Brandenburg ở Berlin">
-        <circle cx="222" cy="173" r="151" fill="#f7c354"/>
-        <path d="M22 148h106m190-38h90M50 118h32" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/>
-        <g stroke="#173e3b" stroke-width="5" stroke-linejoin="round" fill="#fffaf0">
-          <path d="M37 289V188h366v101Z" fill="#8fbfb3"/>
-          <path d="M29 189v-14h382v14ZM52 289v-75h337v75Z"/>
-          <path d="M107 150v-32h226v32ZM164 118V95h112v23Z"/>
-          <path d="M220 95V58m-14 12 14 9 14-9M183 95l-7-17 22 9 5 8m54 0 7-17-22 9-5 8" fill="none"/>
-          <path d="M90 136h260l-10 20H100Z" fill="#e87a52"/>
-          {[110,150,190,250,290,330].map(x => (
-            <g transform={`translate(${x} 156)`}>
-              <path d="M-8 0H8l3 122h-22Z"/>
-              <path d="M-13 0h26v10h-26ZM-14 122h28v11h-28Z"/>
-            </g>
-          ))}
-          <path d="M15 289h410M52 302h336" stroke-linecap="round"/>
-        </g>
-      </svg>
-    </main>
-    <footer class="border-t border-black/15 py-6 text-sm" lang="de">Bis bald! · Hẹn sớm gặp lại</footer>
-  </body>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Trang chủ · Deutsch Learning</title>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 36" width="46" aria-hidden="true">
+      <path d="M2 5Q12 -1 24 6Q36 -1 46 5V33Q35 28 24 35Q13 28 2 33Z"/>
+      <path fill="#ef2727" d="M4 14Q13 9 24 16Q35 9 44 14V30Q34 26 24 33Q14 26 4 30Z"/>
+      <path fill="#ffd320" d="M4 22Q13 17 24 24Q35 17 44 22V30Q34 26 24 33Q14 26 4 30Z"/>
+      <path stroke="black" stroke-width="2" d="M24 5V34"/>
+    </svg>Deutsch Learning
+  </div>
+  <nav>{menu.map(label => <span>{label}</span>)}</nav>
+  <div class="tools"><Moon/><Settings/></div>
+</header>
+<aside>
+  {groups.map(([name,items]) => <section>
+    <h2>{name}<ChevronUp/></h2>
+    {items.map(([Icon,label]) => <div class:list={{active:label==='Tổng quan'}}><Icon/>{label}</div>)}
+  </section>)}
+</aside>
+<main>
+  <section class="hero">
+    <img src={import.meta.env.BASE_URL+'berlin.png'} alt="" fetchpriority="high"/>
+    <h1 lang="de">Hallo!<svg viewBox="0 0 50 60" aria-hidden="true"><path d="M6 22L14 4M20 33L38 21M26 49L45 48" stroke="#ffb400" stroke-width="6" stroke-linecap="round"/></svg></h1>
+    <p>Hôm nay bạn muốn tra cứu gì?</p>
+    <div class="search"><Search/>Tìm từ vựng, ngữ pháp, cách phát âm…<kbd>Ctrl　K</kbd></div>
+  </section>
+  <h2>Truy cập nhanh</h2>
+  <div class="quick">
+    {shortcuts.map(([Icon,color],i) => <div class="card"><span class={color}><Icon/></span>{menu[i+1]}</div>)}
+  </div>
+  <div class="panels">
+    {panels.map(([Symbol,title,rows]) => <section class="card">
+      <h2><Symbol/>{title}</h2>
+      {rows.map(([Icon,color,label,time]) => <div class="row">
+        <span class={color}><Icon/></span>{label}<small>{time}</small><ChevronRight/>
+      </div>)}
+    </section>)}
+  </div>
+</main>
+</body>
 </html>
