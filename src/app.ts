@@ -1,0 +1,182 @@
+import {words, lessons, labels, units, sounds} from './data'
+import {practice} from './practice'
+const all:Entry[] = [...lessons,...words]
+type Entry = typeof lessons[number] | typeof words[number]
+const get = (id:string) => all.find(x=>x.id===id)
+const $ = (s:string) => document.querySelector<HTMLElement>(s)!
+const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const key='deutsch-v1'
+const initial={saved:[] as string[],done:[] as string[],recent:[] as string[],notes:{} as Record<string,string>,dark:false,rate:0.85,scores:{} as Record<string,string>}
+let state=initial
+let timer:number
+function notify(msg:string){
+  $('#notice').textContent=msg
+  clearTimeout(timer)
+  timer=window.setTimeout(()=>$('#notice').textContent='',4500)
+}
+try {state={...initial,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{notify('Không thể đọc dữ liệu đã lưu.')}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}
+  catch{notify('Không lưu được trên thiết bị này. Hãy kiểm tra quyền lưu trữ.')}
+}
+function say(text:string){
+  const fail=()=>notify('Không phát được âm thanh. Hãy cài giọng tiếng Đức trong thiết bị và thử lại.')
+  if(!window.speechSynthesis)return fail()
+  const synth=window.speechSynthesis
+  synth.cancel()
+  const voice=synth.getVoices().find(v=>/^de[-_]DE/i.test(v.lang))||synth.getVoices().find(v=>v.lang.startsWith('de'))
+  if(!voice && synth.getVoices().length)return fail()
+  const speech=new SpeechSynthesisUtterance(text)
+  speech.lang='de-DE'
+  if(voice)speech.voice=voice
+  speech.rate=state.rate
+  speech.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()}
+  synth.speak(speech)
+}
+window.speechSynthesis?.getVoices()
+const link=(id:string,title=labels[id])=>'<a href="#'+id+'">'+esc(title)+'</a>'
+const bar=(ids:string[])=>'<div class="bar">'+ids.map(id=>link(id)).join('')+'</div>'
+const audio=(text:string)=>'<button data-say="'+esc(text)+'">▷ Nghe</button>'
+const empty=(msg:string)=>'<p class="muted">'+msg+'</p>'
+function row(item:Entry,detail=''){
+  const {group,id,title}=item
+  const [tone,icon]=({sounds:['blue','♪'],grammar:['purple','Aa'],talk:['orange','…'],words:['green','W']} as Record<string,string[]>)[group]
+  return `<a class="row" href="#${id}"><span class="${tone}">${icon}</span>${esc(title)}<small>${esc(detail||('ipa' in item?item.body:labels[group]))}</small>${state.done.includes(id)?'✓':'›'}</a>`
+}
+function list(items:Entry[]){
+  return items.length?items.map(x=>row(x)).join(''):empty('Chưa có nội dung.')
+}
+const from=(ids:string[])=>ids.map(get).filter((x):x is Entry=>!!x)
+const feeds=()=>({recent:from(state.recent),saved:from(state.saved),new:from(['ipa','sch','ch',...lessons.map(l=>l.id).filter(id=>!['ipa','sch','ch'].includes(id))])})
+const modes=['cards','quiz','listen','speak','read','write']
+const groups=['sounds','words','grammar','talk']
+const article=$('article')
+const dialog=document.querySelector('dialog')!
+const input=dialog.querySelector('input')!
+const normal=(s:string)=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d').replaceAll('ß','ss')
+function search(){
+  const q=normal(input.value.trim())
+  const rank=(x:Entry)=>normal(x.title).split(' ').includes(q)?0:normal(x.title).includes(q)?1:2
+  const hits=all.filter(x=>q.split(/\s+/).every(part=>normal(Object.values(x).join(' ')).includes(part))).sort((a,b)=>rank(a)-rank(b))
+  $('#results').innerHTML=q?(hits.length?list(hits):empty('Không tìm thấy. Thử “schnell”, “đại từ” hoặc “sách”.')):list([...from(state.recent),...lessons].slice(0,6))
+}
+function openSearch(){input.value='';search();dialog.showModal();input.focus()}
+input.oninput=search
+dialog.querySelector('form')!.onsubmit=e=>{e.preventDefault();$('#results a')?.click()}
+function entry(x:Entry){
+  const {id,title,group,body,example,tip,refs}=x
+  const word='term' in x && 'ipa' in x
+  const related=word?lessons.filter(l=>l.refs.includes(x.term)):words.filter(w=>refs.includes(w.term))
+  const spoken=example.replace(/\[[^\]]+\]/g,'').replace(/[→+•]/g,'. ').replace(/([.]\s*)+$/,'').trim()
+  const sequence=units.flatMap(u=>u.slice(1))
+  const next=sequence[sequence.indexOf(id)+1]
+  return `<div class="bar">
+    <button data-toggle="saved">${state.saved.includes(id)?'★ Đã lưu':'☆ Lưu bài'}</button>
+    <button data-toggle="done">${state.done.includes(id)?'✓ Đã học':'Đánh dấu đã học'}</button>
+    ${word?audio(title):''}</div>
+    <section class="card lesson">
+    ${word?'<p class="ipa">['+x.ipa+'] · '+x.term+' '+audio(x.term)+'</p>':''}
+    <p>${body}</p>
+    <blockquote lang="de">${example} ${audio(spoken||related.map(w=>w.title).join('. '))}</blockquote>
+    <p>${tip}</p></section>
+    ${id==='ipa'?'<h2>Chọn từ mẫu để nghe</h2><div class="phonemes">'+sounds.map(pair=>{
+      const [symbol,sample]=pair.split(' ')
+      return '<button data-say="'+sample+'"><b>['+symbol+']</b>'+sample+'</button>'
+    }).join('')+'</div>':''}
+    <label>Ghi chú cá nhân<textarea placeholder="Tự động lưu trên trình duyệt này…">${esc(state.notes[id]||'')}</textarea></label>
+    <h2>${word?'Bài liên quan':'Từ trong bài'}</h2>${list(related)}
+    <div class="bar">${link(group,'← '+labels[group])}${word?link('cards'):link('course')}${!word&&next?link(next,'Tiếp theo · '+get(next)!.title):''}</div>`
+}
+function course(){
+  return units.map(([name,...ids],i)=>`<details class="card" ${ids.some(id=>!state.done.includes(id))?'open':''}><summary>${i+1}. ${name} · ${ids.filter(id=>state.done.includes(id)).length}/${ids.length}</summary>${list(from(ids))}</details>`).join('')
+}
+function section(id:string){
+  if(groups.includes(id))return list(all.filter(x=>x.group===id))
+  if(id==='course')return course()
+  if(id==='practice')return modes.map((m,i)=>`<a class="row" href="#${m}">${labels[m]}<small>${['Ôn từ hai mặt','Kiểm tra kiến thức','Nghe và chọn từ','Đọc theo mẫu','Đọc hiểu đoạn ngắn','Điền từ còn thiếu'][i]}</small>›</a>`).join('')
+  if(id==='settings')return `<button data-theme>Chế độ ${state.dark?'sáng':'tối'}</button>
+    <label>Tốc độ đọc tiếng Đức <select>${[0.6,0.85,1].map(r=>'<option '+(r===state.rate?'selected':'')+'>'+r+'</option>').join('')}</select></label>
+    ${audio('Hallo! Ich lerne Deutsch.')}<p>Giọng tổng hợp phụ thuộc vào thiết bị. Dữ liệu học được lưu riêng trong trình duyệt này. Xóa dữ liệu trang sẽ xóa tiến độ.</p>`
+  if(id==='progress')return groups.map(g=>{
+    const items=all.filter(x=>x.group===g)
+    const n=items.filter(x=>state.done.includes(x.id)).length
+    return `<p>${link(g)} · ${n}/${items.length}</p><progress value="${n}" max="${items.length}"></progress>`
+  }).join('')+'<h2>Lần luyện gần nhất</h2>'+modes.map(m=>'<p>'+link(m)+' · '+(state.scores[m]||'Chưa luyện')+'</p>').join('')
+  if(id==='notes')return from(Object.keys(state.notes)).map(x=>row(x)+'<p class="note">'+esc(state.notes[x.id])+'</p>').join('')||empty('Mở bài học hoặc từ để viết ghi chú.')
+  return list(Object.hasOwn(feeds(),id)?feeds()[id as keyof ReturnType<typeof feeds>]:[])
+}
+let route=''
+function draw(){
+  dialog.close()
+  drawer(false)
+  window.speechSynthesis?.cancel()
+  const id=location.hash.slice(1)||'home'
+  const x=get(id)
+  if(x&&id!==route){
+    state.recent=[id,...state.recent.filter(i=>i!==id)]
+    save()
+  }
+  route=id
+  const title=x?.title||(Object.hasOwn(labels,id)?labels[id]:'Không tìm thấy bài')
+  const group=x?.group||(modes.includes(id)?'practice':id)
+  document.title=title+' · Deutsch Learning'
+  document.body.classList.toggle('dark',state.dark)
+  $('#home').hidden=id!=='home'
+  article.hidden=id==='home'
+  $('#context').innerHTML=groups.includes(group)||group==='practice'?'<section>'+link(group)+'<button data-search>Tìm kiếm</button>'+
+   (group==='practice'?modes.map(m=>link(m)).join(''):all.filter(y=>y.group===group).map(y=>link(y.id,y.title)).join(''))+'</section>':''
+  document.querySelectorAll('nav a,aside a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(a.closest('nav')?group:id)))
+  $('aside').scrollTop=0
+  $('#context .active')?.scrollIntoView({block:'nearest'})
+  if(id==='home'){
+    const hints=['Mở '+link('hello','bài đầu tiên trong A1.1')+' để bắt đầu.','Chọn “Lưu bài” để xem lại tại đây.','']
+    document.querySelectorAll('.feed').forEach((f,i)=>{
+      const items=Object.values(feeds())[i].slice(0,3)
+      f.innerHTML=items.length?list(items):empty(hints[i])
+    })
+  }else{
+    article.innerHTML='<div class="crumb">'+link('home')+(x||modes.includes(id)?' / '+link(group):'')+'<button data-search>Tìm kiếm</button></div><h1>'+esc(title)+'</h1>'
+    if(modes.includes(id))practice(article,id,say,score=>{state.scores[id]=score;save()})
+    else article.insertAdjacentHTML('beforeend',x?entry(x):section(id))
+  }
+}
+function drawer(open:boolean){
+  document.body.classList.toggle('open',open)
+  $('.drawer').setAttribute('aria-expanded',String(open))
+}
+document.addEventListener('click',e=>{
+  const a=(e.target as Element).closest<HTMLElement>('a,button')
+  if(!a)return
+  const d=a.dataset
+  if(a.matches('a')){dialog.close();drawer(false)}
+  if(a.matches('.drawer,#shade'))drawer(!document.body.classList.contains('open'))
+  if(a.matches('.fold'))a.setAttribute('aria-expanded',String(a.getAttribute('aria-expanded')!=='true'))
+  if('search' in d)openSearch()
+  if('close' in d)dialog.close()
+  if('theme' in d){
+    state.dark=!state.dark;save();document.body.classList.toggle('dark',state.dark)
+    if(route==='settings')draw()
+  }
+  if(d.say)say(d.say)
+  if(d.toggle==='saved'||d.toggle==='done'){
+    const k=d.toggle
+    state[k]=state[k].includes(route)?state[k].filter(i=>i!==route):[route,...state[k]]
+    save();draw()
+  }
+})
+article.oninput=e=>{
+  const t=e.target
+  if(t instanceof HTMLTextAreaElement){
+    if(t.value.trim())state.notes[route]=t.value
+    else delete state.notes[route]
+    save()
+  }
+  if(t instanceof HTMLSelectElement){state.rate=Number(t.value);save()}
+}
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
+  if(e.key==='Escape')drawer(false)
+})
+window.onhashchange=()=>{draw();window.scrollTo(0,0)}
+draw()
+

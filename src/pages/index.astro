@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
-import { Moon, Settings, House, Clock, Sparkle, Bookmark, Pencil, ChartNoAxesColumn,
+import { Menu, Sun, Moon, Settings, House, Clock, Sparkle, Bookmark, Pencil, ChartNoAxesColumn,
   Mic, GalleryVerticalEnd, GraduationCap, Search, AudioLines, BookOpen, CaseSensitive,
   MessagesSquare, ChevronUp, ChevronRight } from '@lucide/astro';
 
@@ -12,14 +12,8 @@ const groups = [
   ['Lối tắt', [[Mic,'Bảng IPA'],[GalleryVerticalEnd,'Flashcard'],[GraduationCap,'A1.1']]],
 ] as const;
 const shortcuts = [[AudioLines,'blue'],[BookOpen,'green'],[CaseSensitive,'purple'],[MessagesSquare,'orange']] as const;
-const panels = [
-  [Clock,'Xem gần đây',[
-    [Mic,'blue','Cách phát âm SCH','2 giờ trước'],
-    [BookOpen,'green','Đại từ nhân xưng','5 giờ trước'],
-    [AudioLines,'purple','Phân biệt L, N, R cuối từ','1 ngày trước']]],
-  [Bookmark,'Đã lưu',['Kirche và Kirsche','Cách đọc schnell','Giới thiệu bản thân'].map(title => [Bookmark,'gold',title,''] as const)],
-  [Sparkle,'Mới cập nhật',[[BookOpen,'blue','Phân biệt âm CH trong ich và Buch','']]],
-] as const;
+const ids = ['home','sounds','words','grammar','talk','course','practice'];
+const links = [['home','recent','new'],['saved','notes','progress'],['ipa','cards','course']];
 ---
 <!doctype html>
 <html lang="vi">
@@ -30,42 +24,46 @@ const panels = [
 </head>
 <body>
 <header>
-  <div class="brand">
+  <button class="drawer" aria-label="Danh mục" aria-expanded="false"><Menu/></button><a href="#home" class="brand">
     <svg viewBox="0 0 48 36" width="46" aria-hidden="true">
       <path d="M2 5Q12 -1 24 6Q36 -1 46 5V33Q35 28 24 35Q13 28 2 33Z"/>
       <path fill="#ef2727" d="M4 14Q13 9 24 16Q35 9 44 14V30Q34 26 24 33Q14 26 4 30Z"/>
       <path fill="#ffd320" d="M4 22Q13 17 24 24Q35 17 44 22V30Q34 26 24 33Q14 26 4 30Z"/>
       <path stroke="black" stroke-width="2" d="M24 5V34"/>
     </svg>Deutsch Learning
-  </div>
-  <nav>{menu.map(label => <span>{label}</span>)}</nav>
-  <div class="tools"><Moon/><Settings/></div>
+  </a>
+  <nav>{menu.map((label,i) => <a href={"#"+ids[i]}>{label}</a>)}</nav>
+  <div class="tools"><button data-theme aria-label="Đổi giao diện"><Moon/><Sun/></button><a href="#settings" aria-label="Cài đặt"><Settings/></a></div>
 </header>
-<aside>
-  {groups.map(([name,items]) => <section>
-    <h2>{name}<ChevronUp/></h2>
-    {items.map(([Icon,label]) => <div class:list={{active:label==='Tổng quan'}}><Icon/>{label}</div>)}
+<aside><div id="context"></div>
+  {groups.map(([name,items],i) => <section>
+    <button class="fold" aria-expanded="true">{name}<ChevronUp/></button>
+    {items.map(([Icon,label],j) => <a href={'#'+links[i][j]}><Icon/>{label}</a>)}
   </section>)}
 </aside>
+<button id="shade" aria-label="Đóng menu"></button>
 <main>
+  <div id="home">
   <section class="hero">
     <img src={import.meta.env.BASE_URL+'berlin.png'} alt="" fetchpriority="high"/>
     <h1 lang="de">Hallo!<svg viewBox="0 0 50 60" aria-hidden="true"><path d="M6 22L14 4M20 33L38 21M26 49L45 48" stroke="#ffb400" stroke-width="6" stroke-linecap="round"/></svg></h1>
     <p>Hôm nay bạn muốn tra cứu gì?</p>
-    <div class="search"><Search/>Tìm từ vựng, ngữ pháp, cách phát âm…<kbd>Ctrl　K</kbd></div>
+    <button class="search" data-search><Search/>Tìm từ vựng, ngữ pháp, cách phát âm…<kbd>Ctrl K</kbd></button>
   </section>
   <h2>Truy cập nhanh</h2>
   <div class="quick">
-    {shortcuts.map(([Icon,color],i) => <div class="card"><span class={color}><Icon/></span>{menu[i+1]}</div>)}
+    {shortcuts.map(([Icon,color],i) => <a href={"#"+ids[i+1]} class="card"><span class={color}><Icon/></span>{menu[i+1]}</a>)}
   </div>
   <div class="panels">
-    {panels.map(([Symbol,title,rows]) => <section class="card">
-      <h2><Symbol/>{title}</h2>
-      {rows.map(([Icon,color,label,time]) => <div class="row">
-        <span class={color}><Icon/></span>{label}<small>{time}</small><ChevronRight/>
-      </div>)}
+    {([Clock,Bookmark,Sparkle]).map((Icon,i) => <section class="card">
+      <h2><Icon/><a href={'#'+['recent','saved','new'][i]}>{['Xem gần đây','Đã lưu','Mới cập nhật'][i]}</a></h2>
+      <div class="feed"></div>
     </section>)}
   </div>
+  </div>
+  <article hidden></article>
 </main>
-</body>
-</html>
+<dialog><form class="bar"><Search/><input type="search" placeholder="Tìm bằng tiếng Việt, tiếng Đức hoặc IPA" aria-label="Tìm kiếm"/><button type="button" data-close>Đóng</button></form><div id="results"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="../app.ts"></script>
+</body></html>

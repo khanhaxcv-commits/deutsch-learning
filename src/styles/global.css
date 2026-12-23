@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
 :root { font: clamp(13px,1.3vw,21px)/1.35 'Inter Variable',sans-serif; color:#070d24; background:#f6f9fc; --line:#cbd4e0; --side:19.5vw }
-header,.brand,nav,.tools,aside :is(h2,div),.search,.card h2,.row,.quick div {display:flex;align-items:center;gap:.65rem}
+header,.brand,nav,.tools,aside :is(.fold,a),.search,.card h2,.row,.quick a {display:flex;align-items:center;gap:.65rem}
 header {background:white;border-bottom:1px solid var(--line);padding:0 2.4vw;height:3.7rem;gap:3.5vw;position:sticky;top:0;z-index:2}
 .brand {font-size:1.37rem;font-weight:850;letter-spacing:-.045em}
 .brand svg {width:2.3rem}
 nav {flex:1;justify-content:space-between;font-weight:650}
-nav span {padding:.72rem .35rem;border-bottom:3px solid transparent}
-nav span:first-child {color:#164ffe;border-color:currentColor}
+nav a {padding:.72rem .35rem;border-bottom:3px solid transparent}
+nav a.active {color:#164ffe;border-color:currentColor}
 .tools {gap:1.55rem}
 .lucide {width:1.35rem;height:1.35rem;flex:none}
 aside {position:fixed;top:3.7rem;bottom:0;width:var(--side);background:white;border-right:1px solid var(--line);padding:0 .72rem;overflow:auto}
 aside section {padding:1.3rem 0 .85rem}
 aside section+section {border-top:1px solid var(--line)}
-aside h2 {text-transform:uppercase;justify-content:space-between;font-size:.92rem;color:#283046;font-weight:750;padding:.3rem .6rem;margin-bottom:.65rem}
-aside div {padding:.58rem .8rem;margin:.2rem 0;gap:1.1rem;font-weight:500}
-.active {color:#104deb;background:#d9e9ff;border-radius:.6rem;font-weight:650}
+aside .fold {text-transform:uppercase;justify-content:space-between;font-size:.92rem;color:#283046;font-weight:750;padding:.3rem .6rem;margin-bottom:.65rem}
+aside a {padding:.58rem .8rem;margin:.2rem 0;gap:1.1rem;font-weight:500}
+aside .active {color:#104deb;background:#d9e9ff;border-radius:.6rem;font-weight:650}
 main {margin-left:var(--side);padding:1.2rem 1rem 2rem}
 .hero {position:relative;isolation:isolate;overflow:hidden;border-radius:.7rem;background:linear-gradient(110deg,#c2e2ff,#a8dbff);padding:2rem 1.8rem 2.2rem}
 .hero img {position:absolute;width:min(50%,30rem);right:0;bottom:-2%;z-index:-1}
@@ -24,10 +24,10 @@ h1 svg {display:inline;width:2.4rem;vertical-align:top;margin:-.8rem 0 0 .3rem}
 .hero p {font-size:1.6rem;letter-spacing:-.04em;font-weight:720;margin:.2rem 0 1rem}
 .search {background:white;border:1px solid #a0abc2;border-radius:.65rem;color:#55617b;padding:.65rem .85rem;width:55%;font-size:1rem}
 kbd {margin-left:auto;background:#edf1f7;color:#14182c;padding:.18rem .4rem;border-radius:.25rem;font:550 .85rem 'Inter Variable'}
-main>h2 {font-size:1.55rem;font-weight:820;margin:1rem 0 .8rem;letter-spacing:-.035em}
+#home>h2 {font-size:1.55rem;font-weight:820;margin:1rem 0 .8rem;letter-spacing:-.035em}
 .quick,.panels {display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
 .card {background:white;border:1px solid #bcc8d8;border-radius:.75rem;padding:.7rem 1rem}
-.quick div {font-size:1.2rem;letter-spacing:-.035em;font-weight:800;gap:.9rem}
+.quick a {font-size:1.2rem;letter-spacing:-.035em;font-weight:800;gap:.9rem}
 .card span {display:grid;place-items:center;border-radius:.45rem;width:1.8rem;height:1.8rem;flex:none}
 .quick span {width:3.85rem;height:3.85rem;border-radius:.8rem}
 .quick svg.lucide {width:2.25rem;height:2.25rem}
@@ -48,12 +48,12 @@ main>h2 {font-size:1.55rem;font-weight:820;margin:1rem 0 .8rem;letter-spacing:-.
   main {margin:0}
   header {gap:2vw}
 }
-@media(max-width:850px){
+@media(max-width:950px){
   header {flex-wrap:wrap;height:auto;padding-top:.65rem;gap:.25rem}
   .tools {margin-left:auto}
   nav {order:3;flex-basis:100%;overflow:auto;white-space:nowrap}
   .row {gap:.4rem}
-  .quick div {padding:.6rem;gap:.5rem}
+  .quick a {padding:.6rem;gap:.5rem}
   .quick span {width:3rem;height:3rem}
 }
 @media(max-width:720px){
@@ -61,7 +61,7 @@ main>h2 {font-size:1.55rem;font-weight:820;margin:1rem 0 .8rem;letter-spacing:-.
   main {padding:1rem}
   .panels {grid-template-columns:1fr}
   .quick {grid-template-columns:1fr 1fr;gap:.6rem}
-  .quick div {font-size:1rem}
+  .quick a {font-size:1rem}
   .hero {padding:1.5rem 1rem 0;display:flex;flex-direction:column}
   .hero p {font-size:1.23rem}
   .hero img {position:static;order:2;width:85%;align-self:end;margin:.5rem -1rem -1.6% 0}
@@ -71,7 +71,74 @@ main>h2 {font-size:1.55rem;font-weight:820;margin:1rem 0 .8rem;letter-spacing:-.
   .row small {font-size:.75rem}
 }
 @media(max-width:380px){
-  .quick div {flex-direction:column}
+  .quick a {flex-direction:column}
   .row small {font-size:0}
 }
+[hidden],.drawer,#shade,.fold[aria-expanded=false]~a,.dark .lucide-moon,body:not(.dark) .lucide-sun {display:none!important}
+button,summary,select {cursor:pointer}
+a,button {transition:box-shadow .15s}
+a:hover,button:hover,summary:hover {color:#1959e8}
+.row:hover,.quick a:hover,aside a:hover {background:#eff6ff}
+.fold {width:100%}
+.fold[aria-expanded=false] svg {transform:rotate(180deg)}
+#context:not(:empty)+section {display:none}
+#context a {font-size:.91rem}
+#context a:first-child {font-weight:800}
+#context button {margin-left:.8rem}
+.muted {color:#566681;padding:1rem 0}
+.muted a,article a:not(.row),#context button {color:#1d58cf;font-weight:600}
+article {max-width:52rem;margin:auto;padding:1rem;line-height:1.65}
+article h1 {font-size:2rem;line-height:1.2;margin:1.3rem 0;letter-spacing:-.035em}
+article h2,.drill h2 {font-size:1.25rem;font-weight:750;margin:1rem 0}
+article p {margin:1rem 0}
+article .row,dialog .row {padding:.65rem .35rem}
+.row small {white-space:normal;text-align:right;max-width:42%}
+.bar,.crumb {display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:1rem 0}
+.crumb button {margin-left:auto}
+article button,.bar a,select,dialog button,.drill a {background:#e1edff;color:#164ab7;padding:.42rem .8rem;border-radius:.6rem;font-weight:600;font-size:.9rem}
+article button:hover,.bar a:hover,dialog button:hover {background:#1959e8;color:white}
+article .card {padding:1.25rem;margin:.8rem 0}
+blockquote {background:#eef5ff;border-left:4px solid #4384ff;padding:1rem;font-weight:650;border-radius:.3rem}
+.ipa {color:#1d58cf;font-size:1.2rem}
+label,summary {display:block;font-weight:650;margin:1rem 0}
+summary {display:list-item}
+textarea,input {background:white;width:100%;padding:.7rem;border:1px solid #bbc8da;border-radius:.5rem;font-weight:400}
+textarea {display:block;margin-top:.6rem;min-height:6rem}
+.note {white-space:pre-wrap;overflow-wrap:anywhere}
+progress {width:100%;accent-color:#2267ff}
+.drill button {margin:.5rem .55rem .5rem 0}
+.drill button:disabled {opacity:.55;cursor:default}
+dialog {margin:7vh auto;width:min(92vw,42rem);max-height:85dvh;border-radius:1rem;padding:0 1.2rem 1rem}
+dialog::backdrop {background:#04112a77}
+dialog form.bar {position:sticky;top:0;background:inherit;padding:1rem 0;margin:0;flex-wrap:nowrap}
+dialog input {min-width:0}
+#notice:not(:empty) {position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:#183965;color:white;border-radius:.7rem;padding:1rem;z-index:9}
+.dark {background:#0b1426;color:#e6efff;color-scheme:dark;--line:#32415e;min-height:100vh}
+.dark :is(header,aside,.card,textarea,input,dialog) {background:#172339;color:#edf3ff;border-color:var(--line)}
+.dark :is(.row,.fold,small,.muted) {color:#cad8f1;border-color:var(--line)}
+.dark :is(.active,blockquote,.row:hover,.quick a:hover,aside a:hover) {background:#263b60}
+.dark :is(.active,article a:not(.row,.bar a,.drill a),.muted a,.ipa,#context button,nav a:hover) {color:#98c7ff}
+.hero {color:#070d24}
+@media(max-width:1050px){
+ .drawer {display:block!important}
+ .open aside {display:block;z-index:5;width:min(80vw,22rem);top:0}
+ .open #shade {display:block!important;position:fixed;inset:0;z-index:4;background:#09132666}
+}
+@media(max-width:720px){
+ article {padding:0}
+ article h1 {font-size:1.7rem}
+ .row small {font-size:.8rem}
+ .row {gap:.4rem}
+ #notice:not(:empty){width:90%}
+ .brand {font-size:1.15rem}
+ .tools {gap:.75rem}
+ .brand svg {width:1.7rem}
+}
+
+.phonemes {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.45rem}
+.phonemes button {text-align:left}
+.phonemes b {display:inline-block;min-width:3.3rem}
+#context section {max-height:56vh;overflow:auto}
+aside #context .active {font-weight:750}
+.dark aside a.active {background:#263b60;color:#98c7ff}
 
