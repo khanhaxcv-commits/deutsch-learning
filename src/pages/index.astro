@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deutsch Learning · Tự học tiếng Đức</title>
+  </head>
+  <body class="mx-auto flex min-h-svh max-w-6xl flex-col px-6 sm:px-12">
+    <header class="flex items-center gap-3 border-b border-black/15 py-7 font-bold">
+      <span class="flag" aria-hidden="true"></span> Deutsch Learning
+    </header>
+    <main class="grid flex-1 items-center gap-10 py-12 md:grid-cols-2">
+      <div>
+        <p class="mb-6 text-xs font-bold uppercase tracking-[.2em] text-teal-800">Tự học tiếng Đức</p>
+        <h1 lang="de" class="text-[clamp(4rem,9vw,8rem)] leading-none tracking-tight">Hallo<span>!</span></h1>
+        <p class="mt-6 max-w-sm text-lg leading-relaxed">Chào bạn đến với thư viện tiếng Đức. Những bài học đầu tiên đang được chuẩn bị.</p>
+      </div>
+      <svg viewBox="0 0 440 340" class="mx-auto w-full max-w-md" role="img" aria-label="Minh họa cổng Brandenburg ở Berlin">
+        <circle cx="222" cy="173" r="151" fill="#f7c354"/>
+        <path d="M22 148h106m190-38h90M50 118h32" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/>
+        <g stroke="#173e3b" stroke-width="5" stroke-linejoin="round" fill="#fffaf0">
+          <path d="M37 289V188h366v101Z" fill="#8fbfb3"/>
+          <path d="M29 189v-14h382v14ZM52 289v-75h337v75Z"/>
+          <path d="M107 150v-32h226v32ZM164 118V95h112v23Z"/>
+          <path d="M220 95V58m-14 12 14 9 14-9M183 95l-7-17 22 9 5 8m54 0 7-17-22 9-5 8" fill="none"/>
+          <path d="M90 136h260l-10 20H100Z" fill="#e87a52"/>
+          {[110,150,190,250,290,330].map(x => (
+            <g transform={`translate(${x} 156)`}>
+              <path d="M-8 0H8l3 122h-22Z"/>
+              <path d="M-13 0h26v10h-26ZM-14 122h28v11h-28Z"/>
+            </g>
+          ))}
+          <path d="M15 289h410M52 302h336" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </main>
+    <footer class="border-t border-black/15 py-6 text-sm" lang="de">Bis bald! · Hẹn sớm gặp lại</footer>
+  </body>
+</html>

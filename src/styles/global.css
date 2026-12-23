@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+body {
+  background: #fffaf0;
+  color: #173e3b;
+  font-family: Arial, sans-serif;
+}
+h1 { font-family: Georgia, serif; }
+h1 span { color: #d95531; }
+.flag {
+  width: 1.8rem;
+  height: 1.2rem;
+  border-radius: 3px;
+  background: linear-gradient(#202426 33%, #d8442a 33% 66%, #f7c354 66%);
+}
