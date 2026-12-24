@@ -1,3 +1,5 @@
+import {mountSch} from './sch'
+let unmountSch:(()=>void)|undefined
 import {words, lessons, labels, units, sounds} from './data'
 import {practice} from './practice'
 const all:Entry[] = [...lessons,...words]
@@ -107,6 +109,7 @@ function section(id:string){
 }
 let route=''
 function draw(){
+  unmountSch?.();unmountSch=undefined
   dialog.close()
   drawer(false)
   window.speechSynthesis?.cancel()
@@ -128,6 +131,10 @@ function draw(){
   document.querySelectorAll('nav a,aside a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(a.closest('nav')?group:id)))
   $('aside').scrollTop=0
   $('#context .active')?.scrollIntoView({block:'nearest'})
+  if(id==='sch'){
+    unmountSch=mountSch(article,document.getElementById('context')!,state,save,()=>drawer(false),notify)
+    return
+  }
   if(id==='home'){
     const hints=['Mở '+link('hello','bài đầu tiên trong A1.1')+' để bắt đầu.','Chọn “Lưu bài” để xem lại tại đây.','']
     document.querySelectorAll('.feed').forEach((f,i)=>{
@@ -179,4 +186,5 @@ document.addEventListener('keydown',e=>{
 })
 window.onhashchange=()=>{draw();window.scrollTo(0,0)}
 draw()
+
 

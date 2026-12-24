@@ -1,0 +1,91 @@
+.studying {--ink:#0c1731;--paper:white;--soft:#eaf2ff;--blue:#0956e8;--border:#b6c9e4}
+.studying.dark {--ink:#f0f5ff;--paper:#14243c;--soft:#223b60;--blue:#92c2ff;--border:#395578}
+.studying article{max-width:64rem;padding:0 .45rem 2rem;line-height:1.45;color:var(--ink)}
+.studying #context~section {display:none}
+.studying #context h3{font-weight:800;text-transform:uppercase;margin:1.5rem .6rem 1rem}
+.studying #context button{display:flex;align-items:center;width:100%;gap:.8rem;text-align:left;padding:.65rem;margin:.3rem 0;color:var(--ink);border-radius:.5rem;font-weight:580}
+.studying #context b{font-size:.85rem;padding:.15rem .35rem;background:var(--soft);border-radius:.35rem}
+.studying #context hr{margin:1.5rem 0;border-color:var(--border)}
+.studying #context :is(.current,button:hover){color:var(--blue);background:var(--soft)}
+.studying #context .current b{background:#1659fa;color:white}
+.studying article section{scroll-margin-top:6rem}
+.studying article h1{font-size:2.4rem;margin:.85rem 0 .15rem;font-weight:820}
+.studying article h2{font-size:1.72rem;letter-spacing:-.035em;font-weight:810;margin:1.4rem 0 .8rem}
+.studying em{font-size:.85em;display:inline-block;background:var(--soft);color:var(--blue);padding:.1rem .65rem;font-style:normal;border-radius:.55rem;font-weight:700}
+.studying h1 em{background:#1359fa;color:white;font-size:.72em}
+.studying .sub{font-size:1.15rem;margin-bottom:1rem;opacity:.78}
+.studying .trail,.studying small{font-size:.85rem}
+.studying :is(.panel,.tips div,.test label){border:1px solid var(--border);border-radius:.95rem;background:var(--paper);overflow:hidden}
+.studying :is(.soundbar,.test){background:var(--soft)}
+.studying :is(.soundbar,.transport,.filter,.sentence,.step,.question,.pairs .panel){display:flex;align-items:center;gap:.75rem;padding:1rem}
+.studying :is(.soundbar,.transport,.filter,.sentence,.question){flex-wrap:wrap}
+.studying :is(.step,.sentence,.word,.errors>div)+div{border-top:1px solid var(--border)}
+.studying article button{border:1px solid var(--border);background:var(--paper);color:var(--blue);font-weight:680}
+.studying article :is(.listen,[aria-pressed=true],#finish,#check,#advance,button:hover){background:#1056ed;color:white;border-color:transparent}
+.studying .listen{min-width:2.25rem;height:2.25rem;border-radius:2rem;flex:none}
+.studying .listen.playing{background:#09815b;box-shadow:0 0 0 4px #21bc9836}
+.studying .signal{flex:1;max-width:15rem;height:2.4rem;display:flex;align-items:center;justify-content:space-between;color:var(--blue)}
+.studying .signal i{width:1.5%;border-radius:6px;background:currentColor}
+.studying .take:empty{display:none}
+.studying .take{flex-basis:100%}
+.studying audio{width:100%;height:38px}
+.studying .film{background-size:400% 1000%;aspect-ratio:1000/318;margin:.6rem;border-radius:.7rem}
+.studying .transport{padding:.7rem 1rem;justify-content:space-between}
+.studying .transport input[type=range]{flex:1;min-width:6rem}
+.studying input{accent-color:#1157ec}
+.studying label{margin:0}
+.studying :is(input[type=checkbox],input[type=radio]){width:1rem;height:1rem;vertical-align:middle}
+.studying :is(.tips,.pairs){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.studying .tips{grid-template-columns:repeat(3,1fr);margin:1rem 0;font-size:.9rem;font-weight:660}
+.studying .tips div{padding:.9rem;text-align:center}
+.studying .step b{background:#1659fa;color:white;width:1.65rem;text-align:center;font-size:1rem;line-height:1.65rem;border-radius:50%;flex:none}
+.studying .step em{min-width:4.5rem;text-align:center;font-size:1rem}
+.studying .step button,.studying .pairs i,.studying .sentence .mic,.studying .filter h2{margin-left:auto}
+.studying .hint{margin-top:1rem;background:#fff0b9;color:#4c3205;border-radius:.75rem;padding:1rem}
+.studying .errors>div{display:grid;grid-template-columns:1fr 1fr}
+.studying .errors :is(span,b){padding:.7rem 1rem}
+.studying .errors b{background:var(--soft)}
+.studying .errors :is(b,span)+*{border-left:1px solid var(--border)}
+.studying .pairs i{font-size:2.35rem;font-style:normal}
+.studying .filter{padding:0;margin:1.2rem 0 .75rem;gap:.4rem}
+.studying .filter h2{margin:0 auto 0 0}
+.studying .word{display:grid;align-items:center;gap:1rem;grid-template-columns:auto 1fr 1fr 1fr auto;padding:.65rem 1rem}
+.studying .word button:last-child{font-size:1.25rem;padding:.1rem .55rem}
+.studying strong{color:var(--blue)}
+.studying .test{padding:1rem;text-align:center}
+.studying .question{justify-content:center;padding:.5rem}
+.studying .question b{margin-right:auto}
+.studying .question progress{width:25%}
+.studying .test label{text-align:left;cursor:pointer;padding:1rem}
+.studying .test label:has(:checked){border:2px solid var(--blue)}
+.studying .test button:last-child:not(.listen){min-width:45%;padding:.7rem}
+@media(max-width:740px){
+ .studying article{padding:0;font-size:1rem}
+ .studying article h1{font-size:1.7rem}
+ .studying article h2{font-size:1.35rem}
+ .studying :is(.pairs,.tips){grid-template-columns:1fr;gap:.5rem}
+ .studying .tips div{padding:.55rem}
+ .studying .film{aspect-ratio:1.6;background-size:400% 1000%;margin:.3rem;display:none}
+ .studying .mobileFrame{display:block;background-repeat:no-repeat;background-size:1111.111% 1000%;aspect-ratio:360/318;margin:.5rem;border-radius:.6rem}
+ .studying .mobileFrame.side{background-size:625% 1000%;aspect-ratio:640/318}
+ .studying .step{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;padding:.75rem}
+ .studying .step span{grid-column:1/-1;grid-row:2}
+ .studying .word{grid-template-columns:auto 1fr auto;gap:.45rem}
+ .studying .word span{grid-column:2}
+ .studying .word button:last-child{grid-column:3;grid-row:1}
+ .studying .filter h2{width:100%}
+ .studying .filter button{padding:.4rem}
+ .studying .signal{min-width:4rem}
+ .studying .transport input[type=range]{order:4;flex-basis:100%}
+ .studying article section{scroll-margin-top:7rem}
+}
+@media(min-width:741px){.studying .mobileFrame{display:none}}
+.studying .question progress{height:.55rem;accent-color:#1056ed;border:0;border-radius:1rem;overflow:hidden}
+.studying .question progress::-webkit-progress-bar{background:#c7d7ed}
+.studying .question progress::-webkit-progress-value{background:#1056ed}
+.studying .signal{pointer-events:none}
+.studying .mic{font-size:.96rem}
+.studying .step .listen{margin-left:auto}
+.studying .test .listen:last-child{background:var(--paper);color:var(--blue);border-color:var(--border)}
+.studying :is(button,a,input):focus-visible{outline:3px solid #f1a41c;outline-offset:2px}
+

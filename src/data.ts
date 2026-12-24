@@ -16,7 +16,7 @@ export const units = [
 export const lessons = [
  ['sounds','ipa','Bảng phiên âm IPA','Dấu ˈ đứng trước âm tiết được nhấn. Dấu ː kéo dài nguyên âm. Đọc từng cặp rồi ghép lại thành từ, đừng phát âm tên chữ cái.','[iː] – [ɪ] • [eː] – [ɛ] • [aː] – [a] • [oː] – [ɔ] • [uː] – [ʊ] • [øː] – [œ] • [yː] – [ʏ]','[ə] ở cuối bitte nhẹ và ngắn. [ɐ] thường gặp ở đuôi -er. [ʃ] trong sch, [ç] trong ich, [x] trong Buch.','bitte','Bücher','Lehrer'],
  ['sounds','abc','Bảng chữ cái tiếng Đức','Học 26 tên chữ cái, sau đó thêm Ä, Ö, Ü và ß. Khi đánh vần, nói tên từng chữ. Khi đọc từ, ghép âm theo tổ hợp.','A B C D E F G H I J K L M N O P Q R S T U V W X Y Z','J là Jott, V là Vau, W là We, Y là Ypsilon, Z là Zett. ß gọi là Eszett.','Name','Straße'],
- ['sounds','sch','Cách phát âm SCH và schnell','Đưa môi hơi ra trước. Nâng phần trước lưỡi về phía sau gờ lợi, để một khe hẹp. Thổi đều, cổ họng không rung khi phát [ʃ].','schnell → [ʃ] + [n] + [ɛ] + [l]','Chuyển thẳng sang [n], không chèn âm ơ. Mở hàm cho [ɛ] ngắn, rồi chạm đầu lưỡi lên lợi để kết thúc. Hai chữ l chỉ một âm.','schnell','Schule','Kirsche'],
+ ['sounds','sch','Cách phát âm SCH và schnell','Đưa môi hơi ra trước. Nâng phần trước lưỡi về phía sau gờ lợi, để một khe hẹp. Thổi đều, cổ họng không rung khi phát [ʃ].','schnell → [ʃ] + [n] + [ɛ] + [l]','Chuyển thẳng sang [n], không chèn âm ơ. Mở hàm cho [ɛ] ngắn, rồi chạm đầu lưỡi lên lợi để kết thúc. Hai chữ l chỉ một âm.','schnell','Schule','Kirsche','Fisch'],
  ['sounds','ch','Phân biệt âm CH trong ich và Buch','Sau i, e, ä, ö, ü và các tổ hợp ei, eu, äu thường đọc [ç]. Nâng giữa lưỡi gần vòm cứng, để hơi đi qua khe, không bật thành k.','ich [ɪç] • Buch [buːx]','Sau a, o, u, au thường đọc [x]. Lùi phần sau lưỡi về vòm mềm. Quy tắc này dành cho ch sau nguyên âm trong cùng gốc từ.','ich','Buch','Bücher','Nacht','Nächte'],
  ['sounds','contrast','Kirche và Kirsche','Giữ nguyên phần đầu và đuôi của từ. Chỉ thay vị trí tạo tiếng xát. Kirche có [ç] ở giữa lưỡi. Kirsche có [ʃ] ở phần trước lưỡi và môi hơi tròn.','Kirche → Kirsche → Kirche','Đọc chậm ba lần rồi đảo thứ tự. Với Nacht và Nächte, cả nguyên âm và vị trí tạo âm ch đều đổi.','Kirche','Kirsche','Nacht','Nächte','nächste'],
  ['sounds','ends','Phân biệt L, N, R cuối từ','Với [l] và [n], đầu lưỡi cùng chạm gờ lợi trên. Khi đọc [l], hơi thoát bên lưỡi. Khi đọc [n], hơi đi qua mũi.','Ball [bal] • dein [daɪ̯n] • Lehrer [ˈleːʁɐ]','Đuôi -er không nhấn thường thành [ɐ]. Giữ hàm thả lỏng, không thêm một âm r mạnh. Sau nguyên âm dài, r cũng thường được nguyên âm hóa.','Ball','dein','Lehrer','Uhr'],
@@ -47,6 +47,7 @@ export const lessons = [
 ].map(([group,id,title,body,example,tip,...refs])=>({group,id,title,body,example,tip,refs}))
 
 export const words = [
+ ['der Fisch','fɪʃ','con cá','Der Fisch schwimmt.','Con cá đang bơi.'],
  ['schnell','ʃnɛl','nhanh','Er läuft schnell.','Anh ấy chạy nhanh.'],
  ['die Schule','ˈʃuːlə','trường học','Die Schule ist groß.','Trường lớn.'],
  ['die Kirsche','ˈkɪʁʃə','quả anh đào','Die Kirsche ist rot.','Quả anh đào màu đỏ.'],
@@ -98,4 +99,5 @@ export const sounds = [
  'f Fisch','v Wasser','s Bus','z Sonne','ʃ Schule','ʒ Garage','ç ich','x Nacht','h Haus',
  'm mein','n Name','ŋ lang','l Lampe','ʁ rot','j ja','pf Pferd','ts Zeit','tʃ Deutsch'
 ]
+
 
