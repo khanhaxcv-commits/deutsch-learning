@@ -1,6 +1,6 @@
 import {mountSch} from './sch'
 let unmountSch:(()=>void)|undefined
-import {words, lessons, labels, units, sounds} from './data'
+import {words, lessons, labels, units, sounds, endingEnExamples} from './data'
 import {practice} from './practice'
 const all:Entry[] = [...lessons,...words]
 type Entry = typeof lessons[number] | typeof words[number]
@@ -65,6 +65,23 @@ function search(){
 function openSearch(){input.value='';search();dialog.showModal();input.focus()}
 input.oninput=search
 dialog.querySelector('form')!.onsubmit=e=>{e.preventDefault();$('#results a')?.click()}
+function endingEnGuide(){
+  return `<section class="card lesson">
+    <h2>Ví dụ IPA</h2>
+    <p>Mỗi cặp đi từ cách đọc có [ə] nhẹ đến cách đọc lược [ə]. Nút Nghe dùng giọng tiếng Đức của thiết bị. Cách đọc đuôi có thể khác tùy giọng.</p>
+    <ul>${endingEnExamples.map(([term,full,reduced])=>`
+      <li><strong lang="de">${term}</strong> [${full}] → [${reduced}] ${audio(term)}</li>`).join('')}</ul>
+    <p>Sau âm môi [p, b], đuôi có thể thành [m̩]. Sau âm ngạc mềm [k, ɡ], đuôi có thể thành [ŋ̩], gần với âm “ng” tiếng Việt. Đây là hiện tượng đồng hóa vị trí cấu âm.</p>
+    <p>Hãy luyện [ən] nhẹ với <span lang="de">kommen, wohnen, spielen</span> và <span lang="de">lernen</span>. Khi nói tự nhiên, mức độ lược [ə] còn tùy từ, người nói và tốc độ nói.</p>
+    <h2>Luyện đọc A1</h2>
+    <ol>
+      <li>Đọc <span lang="de">sitzen</span> [ˈzɪt͡sən] chậm hai lần. Nhấn âm đầu và giữ [ə] thật ngắn.</li>
+      <li>Thử [ˈzɪt͡sn̩]. Sau [t͡s], chạm đầu lưỡi vào gờ lợi trên và cho hơi qua mũi để tạo [n̩]. Chuyển thẳng sang [n̩] để tránh chèn thêm tiếng “ờ”.</li>
+      <li>Lặp lại với <span lang="de">guten</span> [ˈɡuːtn̩], rồi đọc cả cụm <span lang="de">Guten Tag!</span> Giữ đuôi nhẹ khi nối vào từ tiếp theo.</li>
+    </ol>
+    <p><a href="https://langsci-press.org/catalog/view/101/186/492-1#page=112">Tài liệu ngữ âm tiếng Đức</a> · <a href="https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk35/kkjr.pdf#page=14">Nghiên cứu về lược âm schwa</a></p>
+  </section>`
+}
 function entry(x:Entry){
   const {id,title,group,body,example,tip,refs}=x
   const word='term' in x && 'ipa' in x
@@ -81,6 +98,7 @@ function entry(x:Entry){
     <p>${body}</p>
     <blockquote lang="de">${example} ${audio(spoken||related.map(w=>w.title).join('. '))}</blockquote>
     <p>${tip}</p></section>
+    ${id==='ending-en'?endingEnGuide():''}
     ${id==='ipa'?'<h2>Chọn từ mẫu để nghe</h2><div class="phonemes">'+sounds.map(pair=>{
       const [symbol,sample]=pair.split(' ')
       return '<button data-say="'+sample+'"><b>['+symbol+']</b>'+sample+'</button>'

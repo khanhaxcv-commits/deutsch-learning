@@ -8,7 +8,7 @@ export const labels:Record<string,string> = {
 export const units = [
  ['Chào hỏi và làm quen','hello','personal','sein','intro'],
  ['Đọc chữ và âm','abc','ipa','vowels','umlaut','combos','spell'],
- ['Luyện phụ âm','sch','ch','contrast','ends','dein','final'],
+ ['Luyện phụ âm','sch','ch','contrast','ends','ending-en','dein','final'],
  ['Đặt câu về bản thân','verbs','order','ask','origin'],
  ['Đồ vật và mua sắm','gender','plural','case','negative','shop'],
  ['Hẹn gặp và hỏi đường','time','modal','place','directions','appointment']
@@ -20,6 +20,7 @@ export const lessons = [
  ['sounds','ch','Phân biệt âm CH trong ich và Buch','Sau i, e, ä, ö, ü và các tổ hợp ei, eu, äu thường đọc [ç]. Nâng giữa lưỡi gần vòm cứng, để hơi đi qua khe, không bật thành k.','ich [ɪç] • Buch [buːx]','Sau a, o, u, au thường đọc [x]. Lùi phần sau lưỡi về vòm mềm. Quy tắc này dành cho ch sau nguyên âm trong cùng gốc từ.','ich','Buch','Bücher','Nacht','Nächte'],
  ['sounds','contrast','Kirche và Kirsche','Giữ nguyên phần đầu và đuôi của từ. Chỉ thay vị trí tạo tiếng xát. Kirche có [ç] ở giữa lưỡi. Kirsche có [ʃ] ở phần trước lưỡi và môi hơi tròn.','Kirche → Kirsche → Kirche','Đọc chậm ba lần rồi đảo thứ tự. Với Nacht và Nächte, cả nguyên âm và vị trí tạo âm ch đều đổi.','Kirche','Kirsche','Nacht','Nächte','nächste'],
  ['sounds','ends','Phân biệt L, N, R cuối từ','Với [l] và [n], đầu lưỡi cùng chạm gờ lợi trên. Khi đọc [l], hơi thoát bên lưỡi. Khi đọc [n], hơi đi qua mũi.','Ball [bal] • dein [daɪ̯n] • Lehrer [ˈleːʁɐ]','Đuôi -er không nhấn thường thành [ɐ]. Giữ hàm thả lỏng, không thêm một âm r mạnh. Sau nguyên âm dài, r cũng thường được nguyên âm hóa.','Ball','dein','Lehrer','Uhr'],
+ ['sounds','ending-en','Cách phát âm đuôi -en không nhấn','Trong lời nói tự nhiên, âm schwa [ə] trong đuôi -en không nhấn thường được lược bỏ. Khi đó, [n̩] có thể tự làm hạt nhân âm tiết. Dấu nhỏ dưới [n̩] cho biết đây là phụ âm âm tiết. Từ sitzen vẫn có hai âm tiết.','Guten Tag!','Ở trình độ A1, hãy nhấn âm tiết đầu trong các ví dụ dưới đây và đọc đuôi thật nhẹ. Đọc [ən] với [ə] ngắn là một cách phát âm tự nhiên.','lernen','wohnen'],
  ['sounds','dein','Chữ D và cách đọc dein','Bắt đầu bằng đầu lưỡi chạm gờ lợi trên, nhả nhanh để vào [aɪ̯]. Khép lại bằng [n].','dein → [d] + [aɪ̯] + [n]','Tự kiểm tra bằng hai lần chạm lợi, một lần cho d và một lần cho n. Không đọc tách e và i.','dein','du','danke'],
  ['sounds','final','Âm tắc cuối từ','Ở cuối âm tiết, b, d, g thường mất thanh và nghe như [p], [t], [k].','Hund [hʊnt] → Hunde [ˈhʊndə]','So sánh số ít và số nhiều để nghe lại phụ âm hữu thanh khi có nguyên âm theo sau.','Hund','Hunde','Tag'],
  ['sounds','umlaut','Khẩu hình Ä, Ö, Ü','Với ö, đặt lưỡi như khi đọc e rồi tròn môi. Với ü, giữ lưỡi ở vị trí i rồi tròn môi. Đổi môi mà không kéo lưỡi về sau.','schön [ʃøːn] • fünf [fʏnf]','Ä ngắn gần [ɛ]. So sánh Nacht và Nächte, sau đó Buch và Bücher.','schön','fünf','Nächte','Bücher'],
@@ -45,6 +46,15 @@ export const lessons = [
  ['talk','directions','Hỏi đường','Mở lời bằng Entschuldigung. Dùng links cho bên trái và rechts cho bên phải.','Entschuldigung, wo ist der Bahnhof? Gehen Sie geradeaus und dann nach links.','Xin lỗi, ga tàu ở đâu? Đi thẳng rồi rẽ trái.','Bahnhof','links'],
  ['talk','appointment','Hẹn gặp','Dùng um trước giờ và am trước ngày trong tuần.','Hast du morgen Zeit? Ja, um acht Uhr. Bis morgen!','Ngày mai bạn có thời gian không? Có, lúc tám giờ. Hẹn mai gặp!','morgen','Uhr']
 ].map(([group,id,title,body,example,tip,...refs])=>({group,id,title,body,example,tip,refs}))
+
+export const endingEnExamples = [
+ ['sitzen', 'ˈzɪt͡sən', 'ˈzɪt͡sn̩'],
+ ['guten', 'ˈɡuːtən', 'ˈɡuːtn̩'],
+ ['machen', 'ˈmaxən', 'ˈmaxn̩'],
+ ['laufen', 'ˈlaʊ̯fən', 'ˈlaʊ̯fn̩'],
+ ['geben', 'ˈɡeːbən', 'ˈɡeːbm̩'],
+ ['trinken', 'ˈtʁɪŋkən', 'ˈtʁɪŋkŋ̩'],
+]
 
 export const words = [
  ['der Fisch','fɪʃ','con cá','Der Fisch schwimmt.','Con cá đang bơi.'],
