@@ -98,6 +98,28 @@ function entry(x:Entry){
     <p>${body}</p>
     <blockquote lang="de">${example} ${audio(spoken||related.map(w=>w.title).join('. '))}</blockquote>
     <p>${tip}</p></section>
+    ${id==='ipa'?`<section class="card lesson">
+      <h2>Tra nhanh các ký hiệu IPA</h2>
+      <ul>
+        <li><strong>[ː] — trường âm.</strong> Đặt sau nguyên âm để chỉ âm dài, như [aː], [iː], [eː], [oː], [uː]. Trong các cặp ở trên, nguyên âm ngắn được ghi không có [ː].</li>
+        <li><strong>[ˈ] — trọng âm chính.</strong> Nhấn âm tiết ngay sau dấu này, như âm đầu của <span lang="de">Lehrer</span> [ˈleːʁɐ].</li>
+        <li><strong>[ʔ] — âm tắc thanh môn.</strong> Khép rồi mở nhẹ thanh môn khi bắt đầu nguyên âm. Có thể gặp ở đầu từ, như <span lang="de">Apfel</span> [ˈʔapfl̩].</li>
+        <li><strong>[ɪ̯], [ʊ̯], [ɐ̯] — âm không tạo âm tiết riêng.</strong> Đọc lướt cùng nguyên âm đứng trước, như <span lang="de">dein</span> [daɪ̯n], <span lang="de">Haus</span> [haʊ̯s] và <span lang="de">Uhr</span> [uːɐ̯]. Ở <span lang="de">Uhr</span>, [ɐ̯] là cách đọc nguyên âm hóa của r.</li>
+        <li><strong>[n̩], [l̩], [m̩] — phụ âm tạo âm tiết.</strong> Dấu gạch dọc dưới cho biết phụ âm tự làm hạt nhân âm tiết. Một trường hợp thường gặp là khi lược [ə] ở đuôi không nhấn, như <span lang="de">sitzen</span> [ˈzɪt͡sən] → [ˈzɪt͡sn̩]. Từ này vẫn có hai âm tiết. ${link('ending-en','Xem thêm về đuôi -en')}</li>
+      </ul>
+      <h2>Khi tra bảng chữ cái</h2>
+      <p>${link('abc','Bảng chữ cái tiếng Đức')} ghi tên gọi để luyện đánh vần. Khi phiên âm các tên đó, dấu IPA vẫn có thể xuất hiện. Chẳng hạn, tên A có nguyên âm dài [aː], V có nguyên âm đôi [faʊ̯], và <span lang="de">Eszett</span> có trọng âm chính ở âm cuối [ɛsˈt͡sɛt]. Phiên âm chi tiết có thể ghi [ʔ] khi đọc A riêng lẻ là [ʔaː].</p>
+    </section>`:''}
+    ${id==='ipa'?$('#ipa-symbols').innerHTML:''}
+    ${id==='abc'?`<section class="card lesson">
+      <h2>Phiên âm tên chữ A, Y và V</h2>
+      <ul>
+        <li><strong>A</strong> [aː]</li>
+        <li><strong>Y</strong> [ˈʏpsilɔn]</li>
+        <li><strong>V</strong> [faʊ̯]</li>
+      </ul>
+      <p>${link('vo-long','Xem giải thích ở Vỡ lòng')} · ${link('ipa','Tra nhanh các ký hiệu IPA')}</p>
+    </section>`:''}
     ${id==='ending-en'?endingEnGuide():''}
     ${id==='ipa'?'<h2>Chọn từ mẫu để nghe</h2><div class="phonemes">'+sounds.map(pair=>{
       const [symbol,sample]=pair.split(' ')
@@ -111,6 +133,8 @@ function course(){
   return units.map(([name,...ids],i)=>`<details class="card" ${ids.some(id=>!state.done.includes(id))?'open':''}><summary>${i+1}. ${name} · ${ids.filter(id=>state.done.includes(id)).length}/${ids.length}</summary>${list(from(ids))}</details>`).join('')
 }
 function section(id:string){
+  if(id==='vo-long')return $('#beginner-guide').innerHTML
+  if(id==='sounds')return $('#vowel-articulation').innerHTML+$('#pronunciation-guide').innerHTML+list(all.filter(x=>x.group===id))
   if(groups.includes(id))return list(all.filter(x=>x.group===id))
   if(id==='course')return course()
   if(id==='practice')return modes.map((m,i)=>`<a class="row" href="#${m}">${labels[m]}<small>${['Ôn từ hai mặt','Kiểm tra kiến thức','Nghe và chọn từ','Đọc theo mẫu','Đọc hiểu đoạn ngắn','Điền từ còn thiếu'][i]}</small>›</a>`).join('')

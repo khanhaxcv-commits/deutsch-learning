@@ -1,5 +1,5 @@
 export const labels:Record<string,string> = {
-  home:'Trang chủ', sounds:'Phát âm', words:'Từ vựng', grammar:'Ngữ pháp', talk:'Giao tiếp',
+  home:'Trang chủ', 'vo-long':'Vỡ lòng', sounds:'Phát âm', words:'Từ vựng', grammar:'Ngữ pháp', talk:'Giao tiếp',
   course:'Giáo trình A1.1', practice:'Luyện tập', cards:'Flashcard', quiz:'Trắc nghiệm',
   listen:'Luyện nghe', speak:'Luyện nói', read:'Luyện đọc', write:'Luyện viết',
   notes:'Ghi chú', saved:'Đã lưu', recent:'Xem gần đây', new:'Mới cập nhật',

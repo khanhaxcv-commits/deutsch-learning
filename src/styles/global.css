@@ -28,8 +28,8 @@ kbd {margin-left:auto;background:#edf1f7;color:#14182c;padding:.18rem .4rem;bord
 .quick,.panels {display:grid;gap:1rem;grid-template-columns:repeat(4,1fr)}
 .card {background:white;border:1px solid #bcc8d8;border-radius:.75rem;padding:.7rem 1rem}
 .quick a {font-size:1.2rem;letter-spacing:-.035em;font-weight:800;gap:.9rem}
-.card span {display:grid;place-items:center;border-radius:.45rem;width:1.8rem;height:1.8rem;flex:none}
-.quick span {width:3.85rem;height:3.85rem;border-radius:.8rem}
+.card .row > span,.quick > .card > span {display:grid;place-items:center;border-radius:.45rem;width:1.8rem;height:1.8rem;flex:none}
+.quick > .card > span {width:3.85rem;height:3.85rem;border-radius:.8rem}
 .quick svg.lucide {width:2.25rem;height:2.25rem}
 .blue {background:#dcecff;color:#135fff}
 .green {background:#dcf9dc;color:#078626}
@@ -54,7 +54,7 @@ kbd {margin-left:auto;background:#edf1f7;color:#14182c;padding:.18rem .4rem;bord
   nav {order:3;flex-basis:100%;overflow:auto;white-space:nowrap}
   .row {gap:.4rem}
   .quick a {padding:.6rem;gap:.5rem}
-  .quick span {width:3rem;height:3rem}
+  .quick > .card > span {width:3rem;height:3rem}
 }
 @media(max-width:720px){
   :root {font-size:14px}
@@ -99,6 +99,15 @@ article button,.bar a,select,dialog button,.drill a {background:#e1edff;color:#1
 article button:hover,.bar a:hover,dialog button:hover {background:#1959e8;color:white}
 article .card {padding:1.25rem;margin:.8rem 0}
 blockquote {background:#eef5ff;border-left:4px solid #4384ff;padding:1rem;font-weight:650;border-radius:.3rem}
+.beginner-table {width:100%;margin-block:.75rem;border-collapse:collapse;text-align:left;overflow-wrap:anywhere}
+.beginner-table :is(th,td) {padding:.55rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}
+.articulation-views {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem;margin-block:.75rem}
+.articulation-views figure {border:1px solid var(--line);border-radius:.6rem;padding:.65rem;text-align:center}
+.articulation-views svg {display:block;width:100%;max-height:9rem;margin:auto}
+.articulation-views figcaption {font-size:.9rem}
+.vowel-lesson details + details {margin-top:.4rem}
+.vowel-lesson details summary {margin:.2rem 0}
+.vowel-compare {border-top:1px solid var(--line);margin-top:.9rem;padding-top:.75rem}
 .ipa {color:#1d58cf;font-size:1.2rem}
 label,summary {display:block;font-weight:650;margin:1rem 0}
 summary {display:list-item}

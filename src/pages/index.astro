@@ -5,15 +5,35 @@ import { Menu, Sun, Moon, Settings, House, Clock, Sparkle, Bookmark, Pencil, Cha
   Mic, GalleryVerticalEnd, GraduationCap, Search, AudioLines, BookOpen, CaseSensitive,
   MessagesSquare, ChevronUp, ChevronRight } from '@lucide/astro';
 
-const menu = ['Trang chủ','Phát âm','Từ vựng','Ngữ pháp','Giao tiếp','Giáo trình','Luyện tập'];
+const menu = [
+  ['home','Trang chủ'], ['vo-long','Vỡ lòng'], ['sounds','Phát âm'], ['words','Từ vựng'],
+  ['grammar','Ngữ pháp'], ['talk','Giao tiếp'], ['course','Giáo trình'], ['practice','Luyện tập'],
+];
 const groups = [
   ['Trang chủ', [[House,'Tổng quan'],[Clock,'Xem gần đây'],[Sparkle,'Mới cập nhật']]],
   ['Cá nhân', [[Bookmark,'Đã lưu'],[Pencil,'Ghi chú'],[ChartNoAxesColumn,'Tiến độ']]],
   ['Lối tắt', [[Mic,'Bảng IPA'],[GalleryVerticalEnd,'Flashcard'],[GraduationCap,'A1.1']]],
 ] as const;
 const shortcuts = [[AudioLines,'blue'],[BookOpen,'green'],[CaseSensitive,'purple'],[MessagesSquare,'orange']] as const;
-const ids = ['home','sounds','words','grammar','talk','course','practice'];
 const links = [['home','recent','new'],['saved','notes','progress'],['ipa','cards','course']];
+const unroundedVowels = [
+  { symbol: 'iː', word: 'Kino', ipa: 'ˈkiːno', tongue: 'Nâng phần trước lưỡi cao, gần vòm cứng. Chừa khe cho hơi đi qua.', jaw: 'Mở hàm rất ít.', lips: 'Để môi tự nhiên hoặc hơi giãn ngang.', length: 'Giữ âm đều và dài.', check: 'Soi gương xem môi có chúm ra trước không. Khi đọc Ki-, giữ nguyên khẩu hình cho đến hết nguyên âm.' },
+  { symbol: 'ɪ', word: 'immer', ipa: 'ˈɪmɐ', tongue: 'Từ vị trí [iː], hạ và lùi phần trước lưỡi một chút.', jaw: 'Thả hàm xuống thêm một chút so với [iː].', lips: 'Để môi tự nhiên, không cố kéo ngang.', length: 'Phát âm ngắn rồi chuyển sang [m].', check: 'Đọc xen kẽ Kino và immer. Khi chuyển sang [ɪ], kiểm tra cả độ mở của hàm và độ dài của âm.' },
+  { symbol: 'eː', word: 'gehen', ipa: 'ˈɡeːən', tongue: 'Giữ lưỡi ở phía trước và hạ thấp hơn vị trí [iː].', jaw: 'Mở hàm thêm một chút so với [iː].', lips: 'Để môi tự nhiên hoặc hơi giãn ngang.', length: 'Giữ [eː] đều và dài trước khi chuyển sang âm sau.', check: 'Giữ nguyên khẩu hình trong suốt [eː]. So sánh với [ɛ] để thấy hàm mở ít hơn.' },
+  { symbol: 'ɛ', word: 'setzen', ipa: 'ˈzɛt͡sn̩', tongue: 'Giữ phần trước lưỡi thấp hơn khi đọc [eː].', jaw: 'Mở hàm rõ hơn so với [eː].', lips: 'Thả lỏng môi.', length: 'Phát âm ngắn rồi chuyển sang [t͡s].', check: 'Soi gương khi chuyển từ [eː] sang [ɛ]. Bạn sẽ thấy hàm hạ thêm một chút.' },
+  { symbol: 'ɛː', word: 'spät', ipa: 'ʃpɛːt', tongue: 'Đặt phần trước lưỡi ở vị trí mở tương tự [ɛ].', jaw: 'Giữ hàm mở hơn khi đọc [eː].', lips: 'Thả lỏng môi.', length: 'Giữ âm mở và dài rồi khép lại bằng [t].', check: 'Tập giữ độ mở suốt nguyên âm. Bạn cũng có thể nghe người nói dùng [eː] trong từ này.' },
+  { symbol: 'a', word: 'Katze', ipa: 'ˈkat͡sə', tongue: 'Để thân lưỡi thấp trong miệng.', jaw: 'Mở hàm rõ hơn khi đọc [ɛ].', lips: 'Thả lỏng môi, để môi mở theo hàm.', length: 'Phát âm ngắn rồi chuyển sang [t͡s].', check: 'Soi gương để thấy miệng mở rõ. Nhắc lại âm đầu Kat- và giữ nguyên âm gọn.' },
+  { symbol: 'aː', word: 'Vater', ipa: 'ˈfaːtɐ', tongue: 'Giữ thân lưỡi thấp trong miệng.', jaw: 'Giữ hàm mở rõ suốt nguyên âm.', lips: 'Thả lỏng môi, để môi mở theo hàm.', length: 'Giữ âm đều và dài rồi chuyển sang [t].', check: 'Đọc xen kẽ Katze và Vater. Nghe xem nguyên âm đầu của Vater kéo dài hơn trong khi miệng vẫn mở.' },
+];
+const vowelShapes = [
+  { opening: 8, tongueX: 88, tongueY: 58 },
+  { opening: 13, tongueX: 97, tongueY: 66 },
+  { opening: 17, tongueX: 87, tongueY: 72 },
+  { opening: 24, tongueX: 91, tongueY: 82 },
+  { opening: 24, tongueX: 91, tongueY: 82 },
+  { opening: 35, tongueX: 110, tongueY: 94 },
+  { opening: 35, tongueX: 110, tongueY: 94 },
+];
 ---
 <!doctype html>
 <html lang="vi">
@@ -32,7 +52,7 @@ const links = [['home','recent','new'],['saved','notes','progress'],['ipa','card
       <path stroke="black" stroke-width="2" d="M24 5V34"/>
     </svg>Deutsch Learning
   </a>
-  <nav>{menu.map((label,i) => <a href={"#"+ids[i]}>{label}</a>)}</nav>
+  <nav>{menu.map(([id,label]) => <a href={"#"+id}>{label}</a>)}</nav>
   <div class="tools"><button data-theme aria-label="Đổi giao diện"><Moon/><Sun/></button><a href="#settings" aria-label="Cài đặt"><Settings/></a></div>
 </header>
 <aside><div id="context"></div>
@@ -52,7 +72,10 @@ const links = [['home','recent','new'],['saved','notes','progress'],['ipa','card
   </section>
   <h2>Truy cập nhanh</h2>
   <div class="quick">
-    {shortcuts.map(([Icon,color],i) => <a href={"#"+ids[i+1]} class="card"><span class={color}><Icon/></span>{menu[i+1]}</a>)}
+    {menu.slice(2,6).map(([id,label],i) => {
+      const [Icon,color] = shortcuts[i];
+      return <a href={"#"+id} class="card"><span class={color}><Icon/></span>{label}</a>;
+    })}
   </div>
   <div class="panels">
     {([Clock,Bookmark,Sparkle]).map((Icon,i) => <section class="card">
@@ -63,6 +86,180 @@ const links = [['home','recent','new'],['saved','notes','progress'],['ipa','card
   </div>
   <article hidden></article>
 </main>
+<template id="pronunciation-guide">
+  <section class="card lesson">
+    <h2>1. Một từ — Tìm âm tiết được nhấn</h2>
+    <p><strong lang="de">Kino</strong> [ˈkiːno] · rạp chiếu phim</p>
+    <p>Dấu <strong>ˈ</strong> đứng trước âm tiết <strong>Ki-</strong>, cho biết đây là âm tiết mang trọng âm. Dấu <strong>ː</strong> cho biết nguyên âm [iː] dài.</p>
+    <div class="bar"><button type="button" data-say="Kino">▷ Nghe từ</button><a href="#ipa">Tra ký hiệu trong Bảng IPA</a></div>
+  </section>
+  <section class="card lesson">
+    <h2>2. Cụm từ — Đọc theo nhóm từ</h2>
+    <p><strong lang="de">ins Kino</strong> · đến rạp chiếu phim</p>
+    <p>Đọc <i lang="de">ins Kino</i> liền thành một cụm. Trong mẫu này, <i lang="de">ins</i> nhẹ hơn, còn âm tiết <strong>Ki-</strong> nổi bật.</p>
+    <div class="bar"><button type="button" data-say="Kino">▷ Nghe từ Kino</button><button type="button" data-say="ins Kino">▷ Nghe cụm ins Kino</button></div>
+  </section>
+  <section class="card lesson">
+    <h2>3. Một câu — Nghe chỗ nổi bật và hướng giọng</h2>
+    <h3><strong>Trọng âm câu</strong></h3>
+    <p>Chữ đậm đánh dấu phần nổi bật trong từng ngữ cảnh.</p>
+    <table class="beginner-table">
+      <thead><tr><th scope="col">Câu hỏi dẫn</th><th scope="col">Câu trả lời mẫu</th><th scope="col">Nghe</th></tr></thead>
+      <tbody>
+        <tr><td><i lang="de">Wohin gehst du?</i><br/>Bạn đi đâu?</td><td lang="de">Ich gehe ins <strong>Kino</strong>.</td><td><button type="button" data-say="Wohin gehst du? Ich gehe ins Kino." aria-label="Nghe câu hỏi Bạn đi đâu và câu trả lời">▷ Nghe cặp câu</button></td></tr>
+        <tr><td><i lang="de">Wer geht ins Kino?</i><br/>Ai đi xem phim?</td><td lang="de"><strong>Ich</strong> gehe ins Kino.</td><td><button type="button" data-say="Wer geht ins Kino? Ich gehe ins Kino." aria-label="Nghe câu hỏi Ai đi xem phim và câu trả lời">▷ Nghe cặp câu</button></td></tr>
+      </tbody>
+    </table>
+    <p>Khi <i lang="de">Kino</i> nổi bật trong câu, trọng âm bên trong từ vẫn nằm ở <strong>Ki-</strong>.</p>
+    <h3><strong>Ngữ điệu</strong></h3>
+    <table class="beginner-table">
+      <thead><tr><th scope="col">Câu mẫu</th><th scope="col">Hướng giọng trong mẫu</th><th scope="col">Nghe</th></tr></thead>
+      <tbody>
+        <tr><td><i lang="de">Du gehst ins Kino.</i> ↘</td><td>Câu kể, giọng hạ ở cuối.</td><td><button type="button" data-say="Du gehst ins Kino." aria-label="Nghe câu kể">▷ Nghe câu</button></td></tr>
+        <tr><td><i lang="de">Gehst du ins Kino?</i> ↗</td><td>Câu hỏi có–không, giọng lên ở cuối.</td><td><button type="button" data-say="Gehst du ins Kino?" aria-label="Nghe câu hỏi có hoặc không">▷ Nghe câu</button></td></tr>
+        <tr><td><i lang="de">Wohin gehst du?</i> ↘</td><td>Câu hỏi có từ để hỏi, giọng có thể hạ ở cuối.</td><td><button type="button" data-say="Wohin gehst du?" aria-label="Nghe câu hỏi Bạn đi đâu">▷ Nghe câu</button></td></tr>
+      </tbody>
+    </table>
+    <p>Mũi tên gợi ý hướng giọng trong mẫu. Cách nhấn và lên xuống giọng khi bấm Nghe tùy vào giọng tiếng Đức của thiết bị.</p>
+  </section>
+  <section class="card lesson">
+    <h2>4. Đoạn ngắn — Ngắt theo ý</h2>
+    <blockquote lang="de">Nach der Arbeit | gehe ich ins <strong>Kino</strong>. ‖ Danach | treffe ich <strong>Anna</strong>. ↘</blockquote>
+    <p>Tan làm, tôi đi xem phim. Sau đó, tôi gặp Anna.</p>
+    <ul>
+      <li><strong>|</strong> đánh dấu ranh giới nhóm ý, nơi có thể ngắt nhẹ khi đọc chậm.</li>
+      <li><strong>‖</strong> đánh dấu ranh giới giữa hai câu.</li>
+      <li><strong>Chữ đậm</strong> đánh dấu phần nổi bật trong mẫu.</li>
+    </ul>
+    <div class="bar">
+      <button type="button" data-say="Nach der Arbeit gehe ich ins Kino. Danach treffe ich Anna.">▷ Nghe cả đoạn</button>
+      <button type="button" data-say="Nach der Arbeit gehe ich ins Kino.">▷ Nghe câu 1</button>
+      <button type="button" data-say="Danach treffe ich Anna.">▷ Nghe câu 2</button>
+    </div>
+  </section>
+  <h2>Các bài phát âm</h2>
+</template>
+<template id="vowel-articulation">
+  <section class="card lesson vowel-lesson">
+    <h2>Khẩu hình từng âm</h2>
+    <h3><strong>Nguyên âm không tròn môi</strong></h3>
+    <p>Để môi tự nhiên hoặc hơi giãn ngang, tùy âm. Soi gương để kiểm tra môi có chúm ra trước như khi đọc [uː] không. Mở từng âm để tập khẩu hình rồi đọc từ mẫu.</p>
+    {unroundedVowels.map(({symbol,word,ipa,tongue,jaw,lips,length,check}, index) => {
+      const { opening, tongueX, tongueY } = vowelShapes[index];
+      return (
+      <details class="card" open={index === 0}>
+        <summary><strong>[{symbol}]</strong> · <span lang="de">{word}</span> [{ipa}]</summary>
+        <div class="articulation-views">
+          <figure>
+            <svg viewBox="0 0 200 144" role="img" aria-label={`Môi và hàm của âm [${symbol}]. ${jaw} ${lips}`}>
+              <ellipse cx="100" cy="72" rx="83" ry="62" fill="#f8ddd1"/>
+              <path d="M90 36 Q100 43 110 36" fill="none" stroke="#bc8172" stroke-width="2"/>
+              <path d={`M32 71 Q70 55 100 62 Q130 55 168 71 Q135 ${89 + opening} 100 ${91 + opening} Q65 ${89 + opening} 32 71Z`} fill="#bd5264"/>
+              <path d={`M42 72 Q70 64 100 67 Q130 64 158 72 Q130 ${77 + opening} 100 ${77 + opening} Q70 ${77 + opening} 42 72Z`} fill="#482538"/>
+              <path d="M53 70 Q100 63 147 70 Q100 78 53 70Z" fill="#fffaf4"/>
+              <path d={`M175 73v${opening / 2 + 6}m-4-4 4 4 4-4`} fill="none" stroke="#174f9b" stroke-width="2.5"/>
+            </svg>
+            <figcaption><strong>Nhìn thẳng</strong> · Môi và độ mở hàm</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 200 144" role="img" aria-label={`Mặt cắt nhìn nghiêng của âm [${symbol}]. ${tongue}`}>
+              <path d={`M24 61 Q35 50 50 53 Q65 29 105 35 Q135 38 144 48 L159 52 Q164 59 162 70 L161 124 H142 L142 92 Q112 130 78 127 Q48 124 24 ${76 + opening / 2}Z`} fill="#f8ddd1" stroke="#a26d63" stroke-width="2"/>
+              <path d="M24 65 L52 61 Q82 40 110 44 Q132 45 148 57 L148 97 Q123 111 81 109Z" fill="#593244"/>
+              <path d="M49 59 Q74 40 108 44 Q130 44 146 54" fill="none" stroke="#d89f91" stroke-width="4"/>
+              <path d={`M148 98 Q${tongueX + 32} ${tongueY + 4} ${tongueX + 9} ${tongueY} Q${tongueX - 11} ${tongueY - 2} 49 ${82 + opening / 3} Q85 117 121 112 Q139 109 148 98Z`} fill="#ed8296" stroke="#9c3a54" stroke-width="2"/>
+              <path d={`M143 67 Q127 ${tongueY - 8} ${tongueX} ${tongueY - 8} Q55 58 25 68 M31 63l-6 5 7 3`} fill="none" stroke="#77c5ff" stroke-width="2" stroke-dasharray="4 2"/>
+              <path d={`M22 63l13 1 M22 ${75 + opening / 2}l13 1`} fill="none" stroke="#a83e56" stroke-width="4" stroke-linecap="round"/>
+              <circle cx={tongueX} cy={tongueY} r="3" fill="#fff2ee"/>
+            </svg>
+            <figcaption><strong>Nhìn nghiêng</strong> · Lưỡi màu hồng, hơi theo mũi tên xanh</figcaption>
+          </figure>
+        </div>
+        <ol>
+          <li><strong>Đặt lưỡi.</strong> {tongue}</li>
+          <li><strong>Mở hàm.</strong> {jaw}</li>
+          <li><strong>Chỉnh môi.</strong> {lips}</li>
+          <li><strong>Cho hơi đi qua miệng.</strong> Giữ dây thanh rung và để hơi thoát đều. {length}</li>
+          <li><strong>Đọc từ mẫu.</strong> <span lang="de">{word}</span> [{ipa}] <button type="button" data-say={word}>▷ Nghe {word}</button></li>
+        </ol>
+        <p><strong>Tự kiểm tra.</strong> {check}</p>
+      </details>
+      );
+    })}
+    <div class="vowel-compare">
+      <h3><strong>Thử trước gương · [iː] và [ɪ]</strong></h3>
+      <p>Đọc chậm <i lang="de">Ki-</i> trong <i lang="de">Kino</i>. Giữ môi như cũ, hạ hàm và hạ lưỡi nhẹ, rồi đọc ngắn âm đầu của <i lang="de">immer</i>. Mở hai hình để so độ mở hàm và vị trí lưỡi.</p>
+      <button type="button" data-say="Kino. Immer. Kino. Immer.">▷ Nghe đối chiếu Kino và immer</button>
+    </div>
+  </section>
+</template>
+<template id="beginner-guide">
+  <section class="card lesson">
+    <h2>1. Phần trong [ ] là gì?</h2>
+    <p><strong>Trong bảng chữ cái, phần trong [ ] ghi cách đọc tên chữ cái khi đánh vần.</strong> Khi tra từ điển, bạn cũng có thể gặp ký hiệu IPA dùng để ghi cách đọc của một từ.</p>
+    <table class="beginner-table">
+      <thead><tr><th scope="col">Chữ cái</th><th scope="col">Cách đọc tên chữ</th><th scope="col">Nhìn vào đâu?</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>[aː]</td><td><strong>ː</strong> sau a cho biết nguyên âm này dài.</td></tr>
+        <tr><th scope="row">Y</th><td>[ˈʏpsilɔn]</td><td><strong>ˈ</strong> đứng trước âm tiết đầu, cho biết đó là âm tiết mang trọng âm chính.</td></tr>
+        <tr><th scope="row">V</th><td>[faʊ̯]</td><td>Dấu nhỏ dưới <strong>ʊ̯</strong> cho biết âm này đi cùng a trong một âm tiết.</td></tr>
+      </tbody>
+    </table>
+    <p>Khi tra từ <i lang="de">Kino</i> [ˈkiːno] (<strong>rạp chiếu phim</strong>), dấu <strong>ˈ</strong> chỉ trọng âm ở âm tiết đầu, còn <strong>ː</strong> cho biết i dài.</p>
+  </section>
+  <section class="card lesson">
+    <h2>Nhận mặt 5 ký hiệu IPA</h2>
+    <ul>
+      <li><strong>ɛ</strong> — nguyên âm trong tên chữ F [ɛf].</li>
+      <li><strong>ə</strong> — ký hiệu cuối trong <i lang="de">Katze</i> [ˈkat͡sə].</li>
+      <li><strong>ɐ</strong> — ký hiệu cuối trong <i lang="de">Vater</i> [ˈfaːtɐ].</li>
+      <li><strong>ɔ</strong> — nguyên âm trong tên chữ J [jɔt].</li>
+      <li><strong>t͡s</strong> — ký hiệu đầu trong tên chữ Z [t͡sɛt].</li>
+    </ul>
+    <p><a href="#ipa">Mở Bảng IPA đầy đủ</a></p>
+  </section>
+  <section class="card lesson">
+    <h2>2. Ba nhóm ký hiệu để tra từ điển</h2>
+    <table class="beginner-table">
+      <thead><tr><th scope="col">Nhóm</th><th scope="col">Dấu hiệu cần nhận ra</th><th scope="col">Ví dụ</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Trường âm, trọng âm và âm tắc thanh môn</th>
+          <td><strong>ː</strong> đứng sau nguyên âm dài. <strong>ˈ</strong> đứng trước âm tiết mang trọng âm chính. <strong>ʔ</strong> là ký hiệu âm tắc thanh môn, có thể gặp trước nguyên âm đầu từ.</td>
+          <td>A [aː], Y [ˈʏpsilɔn], <i lang="de">Apfel</i> [ˈʔapfl̩]</td>
+        </tr>
+        <tr>
+          <th scope="row">Âm không tạo âm tiết riêng</th>
+          <td>Dấu vòng cung dưới <strong>◌̯</strong> cho biết âm mang dấu thuộc cùng âm tiết với nguyên âm bên cạnh.</td>
+          <td>V [faʊ̯], <i lang="de">dein</i> [daɪ̯n], <i lang="de">Uhr</i> [uːɐ̯]</td>
+        </tr>
+        <tr>
+          <th scope="row">Phụ âm tạo âm tiết</th>
+          <td>Dấu gạch dọc dưới <strong>◌̩</strong> cho biết phụ âm như n̩, l̩, m̩ tự làm hạt nhân âm tiết. Một trường hợp thường gặp là khi âm [ə] ở đuôi được lược.</td>
+          <td><i lang="de">sitzen</i> [ˈzɪt͡sən] → [ˈzɪt͡sn̩]</td>
+        </tr>
+      </tbody>
+    </table>
+    <blockquote><strong>Nhớ nhanh khi tra.</strong> Thấy ˈ thì nhìn sang âm tiết ngay sau. Thấy ː thì nhìn lại nguyên âm ngay trước. Thấy ◌̩ thì nhìn phụ âm mang dấu.</blockquote>
+  </section>
+  <p><a href="#abc">Mở bảng chữ cái</a></p>
+</template>
+<template id="ipa-symbols">
+  <section class="card lesson">
+    <h2>Bảng tra ký hiệu IPA</h2>
+    <table class="beginner-table">
+      <thead><tr><th scope="col">Nhóm</th><th scope="col">Ký hiệu</th><th scope="col">Ví dụ và ghi chú</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nguyên âm không tròn môi</th><td>[a], [aː], [ɛ], [ɛː], [eː], [ɪ], [iː]</td><td><i lang="de">Katze</i> [ˈkat͡sə], <i lang="de">Vater</i> [ˈfaːtɐ], <i lang="de">setzen</i> [ˈzɛt͡sn̩], <i lang="de">spät</i> [ʃpɛːt], <i lang="de">gehen</i> [ˈɡeːən], <i lang="de">immer</i> [ˈɪmɐ], <i lang="de">wir</i> [viːɐ̯].</td></tr>
+        <tr><th scope="row">Nguyên âm tròn môi</th><td>[ɔ], [oː], [ʊ], [uː], [œ], [øː], [ʏ], [yː]</td><td><i lang="de">Wort</i> [vɔʁt], <i lang="de">oder</i> [ˈoːdɐ], <i lang="de">Mutter</i> [ˈmʊtɐ], <i lang="de">Bruder</i> [ˈbʁuːdɐ], <i lang="de">zwölf</i> [t͡svœlf], <i lang="de">schön</i> [ʃøːn], <i lang="de">müssen</i> [ˈmʏsn̩], <i lang="de">über</i> [ˈyːbɐ].</td></tr>
+        <tr><th scope="row">Nguyên âm ở âm tiết nhẹ</th><td>[ə], [ɐ]</td><td><i lang="de">Katze</i> [ˈkat͡sə], <i lang="de">Vater</i> [ˈfaːtɐ].</td></tr>
+        <tr><th scope="row">Nguyên âm đôi</th><td>[aɪ̯], [aʊ̯], [ɔʏ̯]</td><td><i lang="de">dein</i> [daɪ̯n], <i lang="de">Haus</i> [haʊ̯s], <i lang="de">heute</i> [ˈhɔʏ̯tə]. Mỗi nguyên âm đôi thuộc một âm tiết. Một số nguồn ghi [ɔɪ̯] cho âm trong <i lang="de">eu</i> và <i lang="de">äu</i>.</td></tr>
+        <tr><th scope="row">Phụ âm có mặt chữ quen</th><td>[b], [d], [f], [ɡ], [h], [j], [k], [l], [m], [n], [p], [s], [t], [v], [z]</td><td>Chữ <i lang="de">w</i> trong <i lang="de">wir</i> ứng với [v]. Chữ <i lang="de">v</i> trong <i lang="de">Vater</i> ứng với [f]. Âm đầu của <i lang="de">setzen</i> là [z].</td></tr>
+        <tr><th scope="row">Phụ âm và tổ hợp khác</th><td>[t͡s], [p͡f], [ʃ], [ç], [x], [ʁ], [ŋ]</td><td><i lang="de">Katze</i> [ˈkat͡sə], <i lang="de">Pfanne</i> [ˈp͡fanə], <i lang="de">Schwester</i> [ˈʃvɛstɐ], <i lang="de">ich</i> [ɪç], <i lang="de">Buch</i> [buːx], <i lang="de">rot</i> [ʁoːt], <i lang="de">lang</i> [laŋ]. Âm r nguyên âm hóa có thể được ghi [ɐ] hoặc [ɐ̯], như trong <i lang="de">Vater</i> và <i lang="de">Uhr</i> [uːɐ̯].</td></tr>
+        <tr><th scope="row">Ký hiệu khi tra từ</th><td>ˈ, ː, ʔ, ◌̯, ◌̩</td><td>Trọng âm chính, trường âm, âm tắc thanh môn, âm không tạo âm tiết riêng và phụ âm tạo âm tiết ([n̩], [l̩], [m̩]).</td></tr>
+      </tbody>
+    </table>
+  </section>
+</template>
 <dialog><form class="bar"><Search/><input type="search" placeholder="Tìm bằng tiếng Việt, tiếng Đức hoặc IPA" aria-label="Tìm kiếm"/><button type="button" data-close>Đóng</button></form><div id="results"></div></dialog>
 <div id="notice" role="status"></div>
 <script src="../app.ts"></script>
