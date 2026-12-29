@@ -129,6 +129,10 @@ function entry(x:Entry){
       <video class="articulation-video" controls playsinline preload="metadata" aria-label="Video tập chậm cách đọc tên chữ C" src="${import.meta.env.BASE_URL}pronunciation/10-C-tap-cham.mp4">
         Trình duyệt của bạn không hỗ trợ phát video.
       </video>
+      <details>
+        <summary>Xem GIF khẩu hình chữ C</summary>
+        <img class="articulation-video" src="${import.meta.env.BASE_URL}pronunciation/10-C-khau-hinh.gif" width="960" height="858" loading="lazy" alt="Khẩu hình khi nối âm [t͡s] với nguyên âm dài [eː] để đọc tên chữ C">
+      </details>
       <p>${link('am-ts','Luyện riêng âm [t͡s]')}</p>
     </section>`:''}
     ${id==='ending-en'?endingEnGuide():''}
