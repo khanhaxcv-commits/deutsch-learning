@@ -96,6 +96,9 @@ function entry(x:Entry){
     <section class="card lesson">
     ${word?'<p class="ipa">['+x.ipa+'] · '+x.term+' '+audio(x.term)+'</p>':''}
     <p>${body}</p>
+    ${id==='am-ts'?`<video class="articulation-video" controls playsinline preload="none" aria-label="Video tập phát âm [t͡s]" src="${import.meta.env.BASE_URL}pronunciation/Tap-am-ts.mp4">
+      Trình duyệt của bạn không hỗ trợ phát video.
+    </video>`:''}
     <blockquote lang="de">${example} ${audio(spoken||related.map(w=>w.title).join('. '))}</blockquote>
     <p>${tip}</p></section>
     ${id==='ipa'?`<section class="card lesson">
