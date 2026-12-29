@@ -107,6 +107,7 @@ blockquote {background:#eef5ff;border-left:4px solid #4384ff;padding:1rem;font-w
 .articulation-views figcaption {font-size:.9rem}
 .vowel-lesson details + details {margin-top:.4rem}
 .vowel-lesson details summary {margin:.2rem 0}
+.articulation-video {display:block;width:100%;max-width:36rem;margin:1rem auto;border-radius:.75rem;background:#111}
 .vowel-compare {border-top:1px solid var(--line);margin-top:.9rem;padding-top:.75rem}
 .ipa {color:#1d58cf;font-size:1.2rem}
 label,summary {display:block;font-weight:650;margin:1rem 0}

@@ -149,6 +149,11 @@ const vowelShapes = [
       return (
       <details class="card" open={index === 0}>
         <summary><strong>[{symbol}]</strong> · <span lang="de">{word}</span> [{ipa}]</summary>
+        {symbol === 'a' && (
+          <video class="articulation-video" controls playsinline preload="none" aria-label="Video khẩu hình âm a" src={import.meta.env.BASE_URL + 'pronunciation/Khau-hinh-am-a.mp4'}>
+            Trình duyệt của bạn không hỗ trợ phát video.
+          </video>
+        )}
         <div class="articulation-views">
           <figure>
             <svg viewBox="0 0 200 144" role="img" aria-label={`Môi và hàm của âm [${symbol}]. ${jaw} ${lips}`}>
