@@ -122,6 +122,14 @@ function entry(x:Entry){
         <li><strong>V</strong> [faʊ̯]</li>
       </ul>
       <p>${link('vo-long','Xem giải thích ở Vỡ lòng')} · ${link('ipa','Tra nhanh các ký hiệu IPA')}</p>
+    </section>
+    <section class="card lesson">
+      <h2>Luyện cách đọc chữ C</h2>
+      <p>Tên chữ C đọc là <strong>[t͡seː]</strong>. Bắt đầu bằng [t͡s], rồi nối ngay sang [eː] và giữ âm [eː] dài. Quan sát khẩu hình trong clip và đọc theo. Clip không có tiếng.</p>
+      <video class="articulation-video" controls playsinline preload="metadata" aria-label="Video tập chậm cách đọc tên chữ C" src="${import.meta.env.BASE_URL}pronunciation/10-C-tap-cham.mp4">
+        Trình duyệt của bạn không hỗ trợ phát video.
+      </video>
+      <p>${link('am-ts','Luyện riêng âm [t͡s]')}</p>
     </section>`:''}
     ${id==='ending-en'?endingEnGuide():''}
     ${id==='ipa'?'<h2>Chọn từ mẫu để nghe</h2><div class="phonemes">'+sounds.map(pair=>{
