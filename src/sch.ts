@@ -34,6 +34,9 @@ export function mountSch(root:HTMLElement,side:HTMLElement,state:Model,save:()=>
  <button data-rate="1" aria-pressed="true">1×</button><button data-rate="0.6" aria-pressed="false">0.6×</button>
  <button id="repeat" aria-pressed="false">↻ Lặp lại</button>${mic}</div></section>
  <section><h2>Khẩu hình và luồng hơi</h2>
+ <video class="articulation-video" controls playsinline preload="none" aria-label="Video hướng dẫn phát âm SCH" src="${base}SCH.mp4">
+ Trình duyệt của bạn không hỗ trợ phát video.
+ </video>
  <div class="panel">
  <div class="film" role="img" aria-label="Môi tròn dần. Phần trước lưỡi nâng gần sau gờ lợi, hơi đi qua khe hẹp ra miệng."></div>
  <div class="transport"><button id="motion">▶ Xem chuyển động</button><input type="range" min="0" max="39" value="16" aria-label="Khung hình"><label><input type="checkbox" id="slow"> Chậm</label><a href="${base}sch.gif" download>Tải GIF</a></div></div>
